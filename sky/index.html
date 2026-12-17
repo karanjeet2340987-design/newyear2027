@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Sky – New Year 2027 ki wish ke saath lantern udao</title>
+<meta name="description" content="Apni New Year 2027 wish likho aur aasmaan mein lantern udao. Countdown, fireworks aur apne dost ke liye lantern bhejo.">
+<meta property="og:title" content="Kisi ne tumhare liye New Year ka lantern udaya hai 🏮">
+<meta property="og:description" content="Kholo aur dekho uski wish aasmaan mein!">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#04030f;color:#fff;font:400 16px/1.45 Outfit,system-ui,sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:22px 16px 18px}
+.ui>*{pointer-events:auto}
+.tag{font-weight:600;letter-spacing:3px;font-size:12px;color:#ffcf7a;text-transform:uppercase}
+.clock{font:800 clamp(44px,13vw,76px)/1 Outfit;letter-spacing:2px;margin-top:6px;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(255,180,90,.45)}
+.lbl{display:flex;gap:clamp(18px,7vw,46px);font-size:12px;color:#b9b2e6;margin-top:4px}
+.msg{margin-top:14px;padding:0 10px;text-align:center;max-width:420px;font:700 clamp(26px,7vw,36px)/1.15 "Dancing Script",cursive;color:#ffe2a8;text-shadow:0 0 18px rgba(255,170,80,.6);min-height:1em}
+.spacer{flex:1}
+.panel{width:100%;max-width:460px;background:rgba(20,14,50,.62);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:12px;backdrop-filter:blur(10px)}
+.bar{display:flex;gap:8px}
+.bar input{flex:1;min-width:0;font:400 16px Outfit;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff}
+.bar input:focus{outline:none;border-color:#ffb547}
+.go{flex:none;border:0;border-radius:14px;padding:0 18px;font:800 16px Outfit;color:#2b1200;background:linear-gradient(135deg,#ffd27a,#ff8a3d);cursor:pointer;box-shadow:0 0 24px rgba(255,140,60,.5)}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.row2 input{flex:1 1 40%;min-width:0;font:400 14px Outfit;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.3);color:#fff}
+.sh{flex:1 1 30%;min-height:42px;border:0;border-radius:12px;padding:0 14px;font:600 14px Outfit;color:#fff;background:#1fae5b;cursor:pointer}
+.sh.gh{background:rgba(255,255,255,.12)}
+.note{font-size:12px;color:#a59fd0;text-align:center;margin-top:8px}
+.hide{display:none!important}
+.mute{position:fixed;top:14px;right:14px;z-index:3;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;border-radius:99px;padding:6px 12px;font:600 13px Outfit;cursor:pointer}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#fff;color:#111;padding:9px 16px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}#toast.on{opacity:1}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="ui">
+  <div class="tag" id="tag">New Year 2027 aane mein</div>
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="lbl" id="lbl"><span>ghante</span><span>minute</span><span>second</span></div>
+  <div class="msg" id="msg"></div>
+  <div class="spacer"></div>
+  <div class="panel">
+    <form class="bar" id="f" autocomplete="off">
+      <input id="wish" maxlength="60" placeholder="Apni 2027 ki wish likho…" aria-label="Your wish">
+      <button class="go" type="submit">🏮 Udao</button>
+    </form>
+    <div class="row2 hide" id="shareRow">
+      <input id="me" maxlength="22" placeholder="Tumhara naam" aria-label="Your name"><input id="to" maxlength="22" placeholder="Kiske liye?" aria-label="For whom">
+      <button class="sh" id="send" type="button">WhatsApp</button>
+      <button class="sh gh" id="more" type="button">Link</button>
+    </div>
+    <div class="note">Tumhari wish sirf tumhare phone pe hai · koi data save nahi hota</div>
+  </div>
+</div>
+<!-- AD: Adsterra Social Bar / native ads are better left out on this page, it is a full-screen experience -->
+<script>
+// shared helpers for the three New Year sites (copied inline into each page at build time)
+const $ = id => document.getElementById(id);
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hash(s){ let h = 2166136261; for (const c of s.toLowerCase().trim()) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ return () => (seed = (Math.imul(seed ^ (seed >>> 15), 1 | seed) + 0x6D2B79F5) >>> 0) / 4294967296; }
+function readData(){ try { const c = new URLSearchParams(location.search).get('c'); return c ? dec(c) : null; } catch (e) { return null; } }
+function makeLink(o){ return location.origin + location.pathname + '?c=' + enc(o); }
+function toast(t){ let el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role','status'); document.body.append(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); }
+async function copy(t, m){ try { await navigator.clipboard.writeText(t); toast(m); } catch (e) { toast('Copy nahi hua, link select karke copy karo'); } }
+function wa(text){ const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener'; a.click(); }
+async function shareMore(text){ if (navigator.share) { try { await navigator.share({text}); } catch (e) {} } else copy(text, 'Message aur link copy ho gaya'); }
+// confetti burst on a full-screen canvas
+function confetti(colors){
+  const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:50'; document.body.append(c);
+  const x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const P = Array.from({length: 160}, () => ({x: c.width/2, y: c.height*0.45, vx: (Math.random()-.5)*14, vy: -Math.random()*14-4, r: 4+Math.random()*5, c: colors[Math.random()*colors.length|0], a: Math.random()*6, s: (Math.random()-.5)*.3}));
+  let t = 0; (function f(){ x.clearRect(0,0,c.width,c.height); for (const p of P){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.a += p.s; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r,-p.r/2,p.r*2,p.r); x.restore(); } if (++t < 170) requestAnimationFrame(f); else c.remove(); })();
+}
+
+const c = $('sky'), x = c.getContext('2d'); let W, H, DPR = Math.min(2, devicePixelRatio || 1);
+let stars = [], lanterns = [], sparks = [], rockets = [];
+function size(){ W = innerWidth; H = innerHeight; c.width = W*DPR; c.height = H*DPR; x.setTransform(DPR,0,0,DPR,0,0);
+  stars = Array.from({length: Math.round(W*H/5000)}, () => ({x: Math.random()*W, y: Math.random()*H*.85, r: Math.random()*1.4+.2, p: Math.random()*6})); }
+addEventListener('resize', size); size();
+
+// a few background lanterns with sample wishes, just for atmosphere
+const SAMPLE = ['Naukri lag jaaye 🙏','Sab healthy rahein ❤️','Exams clear ho jaayein 📚','Ghoomne jaana hai ✈️','Thoda paisa aa jaaye 💸','Family khush rahe 🏡','Fit ho jaaun 💪','Naya phone 📱'];
+function lantern(text, mine, x0){ return {x: x0 ?? Math.random()*W, y: H + 40, vy: .35 + Math.random()*.35, sw: Math.random()*6, s: mine ? 1.35 : .55 + Math.random()*.45, text, mine, a: mine ? 1 : .55 + Math.random()*.4}; }
+for (let i = 0; i < 9; i++) { const l = lantern(i < 5 ? SAMPLE[i] : '', false); l.y = Math.random()*H; lanterns.push(l); }
+setInterval(() => { if (lanterns.filter(l => !l.mine).length < 14) lanterns.push(lantern(Math.random() < .5 ? SAMPLE[Math.random()*SAMPLE.length|0] : '', false)); }, 1800);
+
+function rocket(big){ rockets.push({x: W*(.15 + Math.random()*.7), y: H, vy: -(H/90 + Math.random()*3), ty: H*(.15 + Math.random()*.3), big, h: Math.random()*360}); }
+function burst(r){ const n = r.big ? 110 : 60; for (let i = 0; i < n; i++){ const a = Math.PI*2*i/n, v = (r.big ? 5 : 3.4) * (.6 + Math.random()*.5);
+  sparks.push({x: r.x, y: r.y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, l: 1, h: r.h + Math.random()*40}); } }
+let auto = 0;
+
+function drawLantern(l, t){
+  const sx = l.x + Math.sin(t/900 + l.sw)*14*l.s, sy = l.y, s = l.s;
+  const flick = .85 + .15*Math.sin(t/80 + l.sw*10);
+  const g = x.createRadialGradient(sx, sy, 2, sx, sy, 60*s); g.addColorStop(0, `rgba(255,170,70,${.45*l.a*flick})`); g.addColorStop(1, 'rgba(255,120,40,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(sx, sy, 60*s, 0, 7); x.fill();
+  x.save(); x.translate(sx, sy); x.scale(s, s); x.globalAlpha = l.a;
+  const b = x.createLinearGradient(0,-26,0,24); b.addColorStop(0,'#ffcf6b'); b.addColorStop(1,'#ff7a2e');
+  x.fillStyle = b; x.beginPath(); x.moveTo(-14,-24); x.quadraticCurveTo(-20,0,-12,22); x.lineTo(12,22); x.quadraticCurveTo(20,0,14,-24); x.closePath(); x.fill();
+  x.fillStyle = `rgba(255,255,220,${.9*flick})`; x.beginPath(); x.ellipse(0,16,5,4,0,0,7); x.fill();
+  x.restore(); x.globalAlpha = 1;
+  if (l.text && (l.mine || sy > H*.32)) { x.font = `${l.mine ? 600 : 400} ${l.mine ? 16 : 12}px Outfit`; x.textAlign = 'center';
+    const tw = x.measureText(l.text).width + 16, ty = sy + 30*s + 14;
+    x.fillStyle = l.mine ? 'rgba(255,190,90,.25)' : 'rgba(255,255,255,.08)'; x.beginPath(); x.roundRect ? x.roundRect(sx-tw/2, ty-14, tw, 22, 11) : x.rect(sx-tw/2, ty-14, tw, 22); x.fill();
+    x.fillStyle = l.mine ? '#ffe7b8' : `rgba(255,255,255,${.75*l.a})`; x.fillText(l.text, sx, ty+2); }
+}
+function frame(t){
+  const sg = x.createLinearGradient(0,0,0,H); sg.addColorStop(0,'#04030f'); sg.addColorStop(.6,'#140f3d'); sg.addColorStop(1,'#33205e');
+  x.fillStyle = sg; x.fillRect(0,0,W,H);
+  for (const s of stars){ x.globalAlpha = .3 + .7*Math.abs(Math.sin(t/1100 + s.p)); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill(); } x.globalAlpha = 1;
+  // city skyline
+  x.fillStyle = '#0a0720'; let bx = 0, seed = 9; const rr = () => (seed = seed*16807 % 2147483647) / 2147483647;
+  while (bx < W) { const bw = 30 + rr()*50, bh = 40 + rr()*110; x.fillRect(bx, H - bh, bw - 4, bh); x.fillStyle = 'rgba(255,210,120,.5)';
+    for (let wy = H - bh + 10; wy < H - 8; wy += 14) for (let wx = bx + 6; wx < bx + bw - 10; wx += 10) if (rr() > .72) x.fillRect(wx, wy, 3, 5);
+    x.fillStyle = '#0a0720'; bx += bw; }
+  x.globalCompositeOperation = 'lighter';
+  for (const r of rockets){ r.y += r.vy; r.vy *= .985; x.fillStyle = `hsl(${r.h},100%,75%)`; x.fillRect(r.x-1, r.y, 2, 8); if (r.y <= r.ty) { r.done = 1; burst(r); } }
+  rockets = rockets.filter(r => !r.done);
+  for (const p of sparks){ p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .98; p.vy *= .98; p.l -= .012; x.fillStyle = `hsla(${p.h},100%,65%,${Math.max(0,p.l)})`; x.beginPath(); x.arc(p.x, p.y, 2, 0, 7); x.fill(); }
+  sparks = sparks.filter(p => p.l > 0);
+  x.globalCompositeOperation = 'source-over';
+  for (const l of lanterns){ l.y -= l.vy * (l.mine ? 1.2 : 1); if (l.mine) l.s = Math.max(.6, l.s - .0006); drawLantern(l, t); }
+  lanterns = lanterns.filter(l => l.y > -80);
+  if (t > auto) { rocket(false); auto = t + 2500 + Math.random()*3000; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// countdown to 1 January (local time)
+const p2 = v => String(v).padStart(2,'0');
+function tick(){
+  const n = new Date(), ny = new Date(n.getFullYear() + 1, 0, 1), yr = ny.getFullYear();
+  if (n.getMonth() === 0 && n.getDate() === 1) { $('tag').textContent = `Happy New Year ${n.getFullYear()}! 🎉`; $('clock').textContent = '🎆🎆🎆'; $('lbl').classList.add('hide'); if (Math.random() < .5) rocket(true); return; }
+  const ms = ny - n, d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  $('tag').textContent = `New Year ${yr} aane mein`;
+  if (d > 0) { $('clock').textContent = `${d}d ${p2(h)}:${p2(m)}`; $('lbl').innerHTML = '<span>din</span><span>ghante : minute</span>'; }
+  else { $('clock').textContent = `${p2(h)}:${p2(m)}:${p2(s)}`; $('lbl').innerHTML = '<span>ghante</span><span>minute</span><span>second</span>'; if (ms < 10000) rocket(true); }
+}
+tick(); setInterval(tick, 1000);
+
+function release(text, forName){
+  lanterns.push(lantern(text, true, W/2)); rocket(true); setTimeout(() => rocket(true), 400); setTimeout(() => rocket(true), 900);
+  navigator.vibrate?.(60);
+}
+// opened from a friend's link
+const data = readData();
+if (data && data.w) { $('msg').textContent = data.t ? `${data.f || 'Kisi'} ne ${data.t} ke liye lantern udaya ✨` : `${data.f || 'Kisi'} ne tumhare liye lantern udaya ✨`;
+  setTimeout(() => release(data.w), 900); $('wish').placeholder = 'Ab tum apni wish likho aur udao…'; }
+
+let last = '';
+$('f').onsubmit = e => { e.preventDefault(); const w = $('wish').value.trim(); if (!w) { $('wish').focus(); return; }
+  last = w; release(w); $('wish').value = ''; $('msg').textContent = 'Tumhari wish aasmaan mein hai ✨'; $('shareRow').classList.remove('hide'); };
+const link = () => makeLink({w: last, t: $('to').value.trim(), f: $('me').value.trim()});
+const text = () => { const t = $('to').value.trim(); return `${t ? t + ', ' : ''}maine New Year 2027 pe tumhare liye ek lantern udaya hai 🏮✨ Dekho: ${link()}`; };
+$('send').onclick = () => wa(text());
+$('more').onclick = () => shareMore(text());
+</script>
+</body></html>
