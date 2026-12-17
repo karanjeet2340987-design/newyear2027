@@ -22,7 +22,11 @@ nav{display:flex;justify-content:space-between;align-items:center}
 .tag{font:800 clamp(22px,5vw,32px)/1.15 "Baloo 2";margin:10px 0 6px}
 .tag span{color:var(--pink)}
 .sub{color:#cbbcf2;max-width:520px;margin:0 auto}
-.cd{display:inline-flex;gap:10px;margin:22px auto 0}
+.cta{display:inline-flex;align-items:center;gap:8px;margin:22px auto 0;padding:16px 28px;border-radius:99px;font:800 20px "Baloo 2",sans-serif;color:#2a1400;text-decoration:none;background:linear-gradient(135deg,#ffe78f,#ffb22e);box-shadow:0 6px 0 #b9740d,0 14px 40px rgba(255,190,50,.45);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.cta:active{transform:translateY(3px)}
+.or{display:block;margin-top:10px;font-size:14px;color:#cbbcf2}.or a{color:#fff}
+.cd{display:flex;justify-content:center;gap:10px;margin:22px auto 0}
 .cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px 0;width:74px}
 .cd b{display:block;font:400 28px Bungee,Impact,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
 .cd span{font-size:12px;color:#cbbcf2}
@@ -64,10 +68,12 @@ footer{text-align:center;color:#8f84b8;font-size:13px;margin-top:22px}
     <h1 class="yr">2027</h1>
     <div class="tag">Naya saal, <span>dosto ke saath</span> masti 🎉</div>
     <p class="sub">Apne dost ka naam daalo, link banao aur WhatsApp pe bhejo. 10 second ka kaam!</p>
+    <a class="cta" href="/ticket/">🎟️ Abhi Lucky Ticket banao</a>
+    <span class="or">ya neeche se <a href="#games">Report Card / Lantern</a> chuno 👇</span>
     <div class="cd" aria-label="Countdown to New Year"><div><b id="d">0</b><span>din</span></div><div><b id="h">00</b><span>ghante</span></div><div><b id="m">00</b><span>minute</span></div><div><b id="s">00</b><span>second</span></div></div>
   </header>
 
-  <main class="cards">
+  <main class="cards" id="games">
     <a class="c t1" href="/ticket/">
       <span class="new">🔥 Trending</span>
       <div class="art"><div class="mt"><i>🎁</i></div></div>
