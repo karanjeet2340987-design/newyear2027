@@ -1,8 +1,122 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New Year 2027 – Lucky Ticket, Report Card, Lantern</title>
-<meta name="description" content="New Year 2027 ke 3 mazedaar tools: dost ko Lucky Ticket bhejo, Dosti Report Card banao, aur wish ke saath lantern udao.">
-<style>body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#5b1fb0,#0d0626);color:#fff;font:600 17px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
-h1{margin:0 0 8px;font-size:30px;text-align:center}a{display:block;width:100%;max-width:400px;padding:18px;border-radius:18px;text-decoration:none;color:#fff;font-size:19px}
-a small{display:block;font-weight:400;font-size:14px;opacity:.85}</style></head><body><h1>🎉 New Year 2027</h1>
-<a href="/ticket/" style="background:linear-gradient(135deg,#ffb22e,#ff4fa3)">🎟️ 2027 Lucky Ticket<small>Dost ko bhejo, woh scratch karke inaam dekhega</small></a>
-<a href="/report/" style="background:linear-gradient(135deg,#e5383b,#2b59c3)">📋 Dosti Report Card<small>Apne dost ko 2026 ke grades do</small></a>
-<a href="/sky/" style="background:linear-gradient(135deg,#ff8a3d,#3a1f80)">🏮 Midnight Sky<small>Wish likho aur lantern udao</small></a></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year 2027 – Lucky Ticket, Dosti Report Card, Lantern | Free & fun</title>
+<meta name="description" content="New Year 2027 ke 3 mazedaar tools: dost ko Lucky Ticket bhejo, Dosti Report Card banao, aur wish ke saath lantern udao. Free, no sign-up, WhatsApp pe share karo.">
+<meta property="og:title" content="New Year 2027 – dosto ke saath masti 🎉">
+<meta property="og:description" content="Lucky Ticket, Dosti Report Card aur Midnight Sky. Free, no sign-up.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd75e;--pink:#ff4fa3;--cyan:#3fe0ff;--ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.5 "Baloo 2","Trebuchet MS",system-ui,sans-serif;background:#0b0620;overflow-x:hidden}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 20% 10%,rgba(255,79,163,.35),transparent 70%),radial-gradient(40% 35% at 85% 20%,rgba(63,224,255,.25),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(255,180,60,.25),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:980px;margin:auto;padding:22px 18px 40px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font:400 20px Bungee,Impact,sans-serif;letter-spacing:1px;background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;color:#e9ddff}
+.hero{text-align:center;padding:42px 0 26px}
+.yr{font:400 clamp(72px,22vw,170px)/.9 Bungee,Impact,"Arial Black",sans-serif;margin:0;background:linear-gradient(180deg,#fff 10%,var(--gold) 55%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 40px rgba(255,170,60,.45));animation:pop 1s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.tag{font:800 clamp(22px,5vw,32px)/1.15 "Baloo 2";margin:10px 0 6px}
+.tag span{color:var(--pink)}
+.sub{color:#cbbcf2;max-width:520px;margin:0 auto}
+.cd{display:inline-flex;gap:10px;margin:22px auto 0}
+.cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px 0;width:74px}
+.cd b{display:block;font:400 28px Bungee,Impact,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:#cbbcf2}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.c{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;border-radius:24px;padding:18px;overflow:hidden;min-height:330px;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+.c:hover,.c:focus-visible{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.c .art{height:150px;display:grid;place-items:center;margin-bottom:12px}
+.c h2{font:400 22px/1.1 Bungee,Impact,sans-serif;margin:0 0 6px}
+.c p{margin:0 0 14px;opacity:.92;font-size:16px}
+.c .go{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:#fff;color:#1a0b33;font-weight:800;border-radius:99px;padding:8px 16px}
+.c .new{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;background:#fff;color:#c2185b;border-radius:99px;padding:2px 10px;transform:rotate(6deg)}
+.t1{background:linear-gradient(150deg,#ff9a3c,#ff4fa3)}
+.t2{background:linear-gradient(150deg,#ffcc33,#f08a24)}.t2{color:#2a1800}.t2 .go{background:#26314f;color:#ffd23f}
+.t3{background:linear-gradient(160deg,#2b1f6b,#0f0a2e 70%,#3a1e5c)}
+/* mini art */
+.mt{width:150px;height:110px;border-radius:16px;background:linear-gradient(140deg,#fff1b8,#ffd24a 45%,#f5a623);position:relative;transform:rotate(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.3);overflow:hidden;animation:fl 3.5s ease-in-out infinite}
+.mt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#c9ccd6 0 8px,#b5b9c6 8px 16px);clip-path:polygon(0 0,100% 0,100% 45%,70% 60%,40% 48%,0 62%)}
+.mt i{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:400 30px serif;font-style:normal}
+.mr{width:130px;height:140px;background:#fff8e7;border-radius:6px;transform:rotate(5deg);box-shadow:0 10px 24px rgba(0,0,0,.25);padding:12px 12px;color:#26314f;font:700 12px/1.9 "Baloo 2";background-image:repeating-linear-gradient(transparent 0 22px,#cfe0f5 22px 23px);animation:fl 4s ease-in-out infinite}
+.mr b{float:right;color:#e5383b;font-size:15px}
+.ml{position:relative;width:140px;height:140px}
+.ml span{position:absolute;width:30px;height:38px;border-radius:9px 9px 15px 15px;background:linear-gradient(#ffcf6b,#ff7a2e);box-shadow:0 0 26px #ff9a3c;animation:up 5s linear infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}20%{opacity:1}to{transform:translateY(-50px);opacity:0}}
+.how{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px}
+.how b{display:block;font:400 26px Bungee,Impact,sans-serif;color:var(--cyan)}
+.trust{text-align:center;margin-top:26px;color:#cbbcf2;font-size:15px}
+footer{text-align:center;color:#8f84b8;font-size:13px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas><div class="glow"></div>
+<div class="wrap">
+  <nav><div class="logo">HAPPY 2027</div><div class="pill">✨ Free · No sign-up</div></nav>
+
+  <header class="hero">
+    <h1 class="yr">2027</h1>
+    <div class="tag">Naya saal, <span>dosto ke saath</span> masti 🎉</div>
+    <p class="sub">Apne dost ka naam daalo, link banao aur WhatsApp pe bhejo. 10 second ka kaam!</p>
+    <div class="cd" aria-label="Countdown to New Year"><div><b id="d">0</b><span>din</span></div><div><b id="h">00</b><span>ghante</span></div><div><b id="m">00</b><span>minute</span></div><div><b id="s">00</b><span>second</span></div></div>
+  </header>
+
+  <main class="cards">
+    <a class="c t1" href="/ticket/">
+      <span class="new">🔥 Trending</span>
+      <div class="art"><div class="mt"><i>🎁</i></div></div>
+      <h2>2027 Lucky Ticket</h2>
+      <p>Dost scratch karega aur niklega uska New Year ka funny inaam aur lucky month.</p>
+      <span class="go">Ticket banao →</span>
+    </a>
+    <a class="c t2" href="/report/">
+      <div class="art"><div class="mr">Bakchodi <b>A+</b><br>Late aana <b>A+</b><br>Loyalty <b>A</b><br>Udhaar <b>F</b></div></div>
+      <h2>Dosti Report Card</h2>
+      <p>6 funny sawaal, aur dost ko milega uska 2026 ka result with principal ka remark 😂</p>
+      <span class="go">Result nikalo →</span>
+    </a>
+    <a class="c t3" href="/sky/">
+      <div class="art"><div class="ml"><span style="left:10px;animation-delay:0s"></span><span style="left:55px;animation-delay:1.6s"></span><span style="left:100px;animation-delay:3.2s"></span></div></div>
+      <h2>Midnight Sky</h2>
+      <p>Apni wish likho aur aasmaan mein lantern udao. Kisi khaas ke liye bhi bhej sakte ho ✨</p>
+      <span class="go">Lantern udao →</span>
+    </a>
+  </main>
+
+  <section class="how">
+    <div><b>1</b>Naam likho</div>
+    <div><b>2</b>Link WhatsApp pe bhejo</div>
+    <div><b>3</b>Dost ka reaction dekho 😂</div>
+  </section>
+  <p class="trust">🔒 Koi login nahi, koi data save nahi hota. Sab tumhare phone mein hi banta hai.</p>
+  <footer>Made with ❤️ for New Year 2027</footer>
+</div>
+<script>
+// countdown to 1 January (local time)
+const $ = id => document.getElementById(id), p = v => String(v).padStart(2,'0');
+function tick(){ const n = new Date(), ny = new Date(n.getFullYear()+1,0,1);
+  if (n.getMonth()===0 && n.getDate()===1) { document.querySelector('.cd').innerHTML = '<div style="width:auto;padding:8px 18px"><b>🎆 Happy New Year!</b></div>'; return; }
+  const ms = ny-n; $('d').textContent = Math.floor(ms/864e5); $('h').textContent = p(Math.floor(ms/36e5)%24); $('m').textContent = p(Math.floor(ms/6e4)%60); $('s').textContent = p(Math.floor(ms/1e3)%60); }
+tick(); setInterval(tick,1000);
+// stars + gentle fireworks
+const c = $('fx'), x = c.getContext('2d'); let W, H, S = [], P = [], next = 0;
+function size(){ W = c.width = innerWidth; H = c.height = innerHeight; S = Array.from({length: Math.round(W*H/6000)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+.2, p:Math.random()*6})); }
+addEventListener('resize', size); size();
+function boom(){ const bx = W*(.15+Math.random()*.7), by = H*(.1+Math.random()*.35), hue = Math.random()*360;
+  for (let i = 0; i < 70; i++){ const a = Math.PI*2*i/70, v = 1.5+Math.random()*2.5; P.push({x:bx, y:by, vx:Math.cos(a)*v, vy:Math.sin(a)*v, l:1, h:hue+Math.random()*40}); } }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function f(t){ x.clearRect(0,0,W,H);
+  for (const s of S){ x.globalAlpha = .3+.7*Math.abs(Math.sin(t/1200+s.p)); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); }
+  x.globalAlpha = 1; x.globalCompositeOperation = 'lighter';
+  for (const q of P){ q.x += q.vx; q.y += q.vy; q.vy += .03; q.vx *= .985; q.vy *= .985; q.l -= .01; x.fillStyle = `hsla(${q.h},100%,65%,${Math.max(0,q.l)})`; x.beginPath(); x.arc(q.x,q.y,1.8,0,7); x.fill(); }
+  x.globalCompositeOperation = 'source-over'; P = P.filter(q => q.l > 0);
+  if (!still && t > next) { boom(); next = t + 1800 + Math.random()*2200; }
+  requestAnimationFrame(f); })(0);
+</script>
+</body></html>
