@@ -2,12 +2,12 @@
 // only when its spot is actually on screen (so hidden sections never load ads).
 (() => {
   const B = {
-    b320: ['a51f3780de7ed584c1e0334bdb7e921d', 320, 50],
-    b300: ['559e8dc49107bf31d4fb69e95a002cb3', 300, 250],
-    b728: ['cf4ec5feade03db4b0b756c3289f4cb0', 728, 90],
-    b160: ['fa0a5df49e232964cd294584aafb9b3c', 160, 600]
+    b320: ['a7953e8618d364f6d3be5b66bdc169d3', 320, 50],
+    b300: ['cd083fa1ac8ee3b91bc02137eafc71c9', 300, 250],
+    b728: ['f33d4fcb47bf07f534a68f9b52748290', 728, 90],
+    b160: ['7a0c2cfd499e0ad6bbabe03eccb82887', 160, 600]
   };
-  const NATIVE = 'e522de4a6724063ce2bf9b1a503796eb';
+  const NATIVE = '41bddfab780972596fbaaee435cf3bc5';
   const wide = innerWidth >= 768;
 
   function slot(kind, style){
