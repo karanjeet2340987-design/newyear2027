@@ -46,7 +46,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#04030f;color:#fff;fon
     <div class="row2 hide" id="shareRow">
       <input id="me" maxlength="22" placeholder="Tumhara naam" aria-label="Your name"><input id="to" maxlength="22" placeholder="Kiske liye?" aria-label="For whom">
       <button class="sh" id="send" type="button">WhatsApp</button>
-      <button class="sh gh" id="more" type="button">Link</button>
+      <button class="sh gh" id="more" type="button">🔗 Link copy</button>
     </div>
     <div class="note">Tumhari wish sirf tumhare phone pe hai · koi data save nahi hota</div>
   </div>
@@ -63,9 +63,10 @@ function rng(seed){ return () => (seed = (Math.imul(seed ^ (seed >>> 15), 1 | se
 function readData(){ try { const c = new URLSearchParams(location.search).get('c'); return c ? dec(c) : null; } catch (e) { return null; } }
 function makeLink(o){ return location.origin + location.pathname + '?c=' + enc(o); }
 function toast(t){ let el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role','status'); document.body.append(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); }
-async function copy(t, m){ try { await navigator.clipboard.writeText(t); toast(m); } catch (e) { toast('Copy nahi hua, link select karke copy karo'); } }
+function showText(t){ let d = $('shareBox'); if (!d) { d = document.createElement('div'); d.id = 'shareBox'; d.style.cssText = 'position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px'; d.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:16px;max-width:420px;width:100%;font:600 15px system-ui,sans-serif"><div style="margin-bottom:8px">Ye message copy karke dost ko bhejo 👇</div><textarea readonly style="width:100%;height:120px;border:1px solid #ccc;border-radius:10px;padding:8px;font:14px system-ui,sans-serif;resize:none"></textarea><button type="button" style="margin-top:10px;width:100%;padding:10px;border:0;border-radius:99px;background:#111;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer">Theek hai</button></div>'; d.onclick = e => { if (e.target === d || e.target.tagName === 'BUTTON') d.remove(); }; } document.body.append(d); const ta = d.querySelector('textarea'); ta.value = t; ta.focus(); ta.select(); }
+async function copy(t, m){ try { await navigator.clipboard.writeText(t); toast(m); return; } catch (e) {} try { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); if (ok) { toast(m); return; } } catch (e) {} showText(t); }
 function wa(text){ const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener'; a.click(); }
-async function shareMore(text){ if (navigator.share) { try { await navigator.share({text}); } catch (e) {} } else copy(text, 'Message aur link copy ho gaya'); }
+async function shareMore(text){ if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({text}); return; } catch (e) { if (e.name === 'AbortError') return; } } copy(text, '✅ Link copy ho gaya! Ab kahin bhi paste karke bhejo'); }
 // confetti burst on a full-screen canvas
 function confetti(colors){
   const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:50'; document.body.append(c);
